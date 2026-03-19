@@ -1,0 +1,83 @@
+---
+const areas = [
+  {
+    id: 'a', name: 'Área A', subtitle: 'Ingenierías y Tecnología', color: '#1D4ED8',
+    cursos: [
+      { emoji: '🧮', name: 'Razonamiento Matemático', temas: 120, estudiantes: '3k+' },
+      { emoji: '📖', name: 'Razonamiento Verbal', temas: 95, estudiantes: '2.5k+' },
+      { emoji: '⚛️', name: 'Física', temas: 110, estudiantes: '2k+' },
+      { emoji: '🧪', name: 'Química', temas: 85, estudiantes: '1.8k+' },
+    ]
+  },
+  {
+    id: 'b', name: 'Área B', subtitle: 'Ciencias de la Salud', color: '#16A34A',
+    cursos: [
+      { emoji: '🧬', name: 'Biología', temas: 100, estudiantes: '2.2k+' },
+      { emoji: '🫀', name: 'Anatomía', temas: 90, estudiantes: '1.9k+' },
+      { emoji: '🧪', name: 'Química', temas: 80, estudiantes: '1.5k+' },
+      { emoji: '🧮', name: 'Razonamiento Matemático', temas: 75, estudiantes: '1.3k+' },
+    ]
+  },
+  {
+    id: 'c', name: 'Área C', subtitle: 'Ciencias Sociales', color: '#D97706',
+    cursos: [
+      { emoji: '🏛️', name: 'Historia del Perú', temas: 150, estudiantes: '2k+' },
+      { emoji: '🌍', name: 'Geografía', temas: 85, estudiantes: '1.5k+' },
+      { emoji: '⚖️', name: 'Filosofía y Lógica', temas: 60, estudiantes: '900+' },
+      { emoji: '📜', name: 'Educación Cívica', temas: 45, estudiantes: '1.2k+' },
+    ]
+  },
+  {
+    id: 'd', name: 'Área D', subtitle: 'Humanidades y Educación', color: '#DC2626',
+    cursos: [
+      { emoji: '📚', name: 'Literatura', temas: 130, estudiantes: '1.8k+' },
+      { emoji: '✍️', name: 'Lenguaje', temas: 100, estudiantes: '2k+' },
+      { emoji: '🧠', name: 'Psicología', temas: 70, estudiantes: '1.1k+' },
+      { emoji: '📊', name: 'Economía', temas: 55, estudiantes: '800+' },
+    ]
+  }
+];
+---
+<section class="py-20 lg:py-28" id="areas" style="background-color: var(--color-bg);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-semibold mb-4" style="background: var(--color-primary-surface); color: var(--color-primary);">
+        🎓 Áreas de Admisión
+      </span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4" style="color: var(--color-text-primary);">
+        Todas las áreas <span style="color: var(--color-primary);">UNSAAC</span>
+      </h2>
+      <p class="text-lg max-w-2xl mx-auto" style="color: var(--color-text-secondary);">
+        Elige tu área y prepárate con contenido especializado para cada curso.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      {areas.map((area) => (
+        <div class="rounded-2xl border overflow-hidden" style={`background: var(--color-bg-card); border-color: var(--color-border);`}>
+          <div class="p-5 flex items-center gap-3 border-b" style={`background: linear-gradient(135deg, ${area.color}08, ${area.color}03); border-color: var(--color-border);`}>
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white text-sm font-bold" style={`background: ${area.color};`}>
+              {area.name.split(' ')[1]}
+            </div>
+            <div>
+              <h3 class="font-bold" style="color: var(--color-text-primary);">{area.name}: {area.subtitle}</h3>
+              <p class="text-xs" style="color: var(--color-text-muted);">{area.cursos.length} cursos disponibles</p>
+            </div>
+          </div>
+          <div class="p-4 grid grid-cols-2 gap-3">
+            {area.cursos.map((curso) => (
+              <div class="card-interactive rounded-xl p-4 border" style={`background: var(--color-bg-alt); border-color: var(--color-border); cursor: pointer;`}>
+                <span class="text-2xl block mb-2">{curso.emoji}</span>
+                <p class="text-sm font-semibold mb-1" style="color: var(--color-text-primary);">{curso.name}</p>
+                <div class="flex items-center gap-3 text-xs" style="color: var(--color-text-muted);">
+                  <span>📝 {curso.temas}</span>
+                  <span>👥 {curso.estudiantes}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

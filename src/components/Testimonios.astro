@@ -1,0 +1,50 @@
+---
+const testimonials = [
+  { name: 'Maria C.', carrera: 'Medicina Humana', score: '82/100', text: 'Gracias a SIMU UNSAAC logré ingresar en mi primer intento. Los simulacros son idénticos al examen real.', stars: 5 },
+  { name: 'José L.', carrera: 'Ing. Civil', score: '76/100', text: 'Las estadísticas me ayudaron a identificar mis puntos débiles. Mejoré 20 puntos en solo 3 semanas.', stars: 5 },
+  { name: 'Ana R.', carrera: 'Derecho', score: '71/100', text: 'El cronómetro y las resoluciones detalladas fueron clave. Sabía exactamente cómo gestionar mi tiempo.', stars: 5 },
+];
+---
+<section class="py-20 lg:py-28 relative overflow-hidden" id="testimonios" style="background: var(--color-testimonials-bg);">
+  <div class="absolute inset-0 opacity-5">
+    <div class="absolute inset-0" style="background-image: radial-gradient(circle at 30% 50%, rgba(29,78,216,0.3), transparent 50%), radial-gradient(circle at 70% 50%, rgba(251,191,36,0.2), transparent 50%);"></div>
+  </div>
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-semibold mb-4" style="background: rgba(251,191,36,0.15); color: #FBBF24;">
+        ⭐ Testimonios
+      </span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4">
+        Historias de <span class="text-yellow-400">éxito real</span>
+      </h2>
+      <p class="text-lg text-slate-400 max-w-2xl mx-auto">
+        Miles de estudiantes cusqueños ya lograron su admisión con nuestra plataforma.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      {testimonials.map((t, i) => (
+        <div class="rounded-2xl p-7 border" style={`background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.06); backdrop-filter: blur(12px); animation: fade-in-up 0.6s ease-out ${i * 0.15}s both;`}>
+          <div class="flex mb-4">
+            {Array(t.stars).fill(0).map(() => (
+              <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"/></svg>
+            ))}
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed mb-6 italic">"{t.text}"</p>
+          <div class="flex items-center justify-between pt-4" style="border-top: 1px solid rgba(255,255,255,0.06);">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold text-sm" style="background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));">
+                {t.name.charAt(0)}
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-white">{t.name}</p>
+                <p class="text-xs text-slate-500">{t.carrera}</p>
+              </div>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-bold" style="background: rgba(22,163,74,0.15); color: #4ADE80;">{t.score}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,90 @@
+---
+---
+<nav class="fixed top-0 left-0 right-0 z-50 border-b shadow-sm" 
+  style="background-color: var(--color-nav-bg); border-color: var(--color-border); backdrop-filter: blur(20px) saturate(1.8);"
+  id="navbar">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 lg:h-[4.5rem]">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-2.5 group" id="nav-logo">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center shadow-lg"
+          style="background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light)); box-shadow: 0 4px 12px rgba(29,78,216,0.25);">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-bold text-lg tracking-tight" style="color: var(--color-text-primary);">SIMU UNSAAC</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden lg:flex items-center gap-7">
+        <a href="#caracteristicas" class="text-sm font-medium transition-colors hover:opacity-100" style="color: var(--color-text-secondary);" id="nav-features">Características</a>
+        <a href="#planes" class="text-sm font-medium transition-colors hover:opacity-100" style="color: var(--color-text-secondary);" id="nav-pricing">Planes</a>
+        <a href="#faq" class="text-sm font-medium transition-colors hover:opacity-100" style="color: var(--color-text-secondary);" id="nav-faq">Preguntas Frecuentes</a>
+        
+        <!-- Dark Mode Toggle -->
+        <button id="theme-toggle" class="p-2 rounded-xl transition-colors" style="color: var(--color-text-muted);" title="Cambiar tema" aria-label="Cambiar tema">
+          <!-- Sun icon (visible in dark mode) -->
+          <svg class="w-5 h-5 hidden dark-hidden" id="sun-icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/></svg>
+          <!-- Moon icon (visible in light mode) -->
+          <svg class="w-5 h-5" id="moon-icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/></svg>
+        </button>
+
+        <a href="http://localhost:3000/login" class="text-sm font-semibold transition-colors" style="color: var(--color-primary);" id="nav-login">Iniciar Sesión</a>
+        <a href="http://localhost:3000/register" class="btn-magnetic inline-flex items-center gap-2 text-white px-5 py-2.5 rounded-xl text-sm font-semibold"
+          style="background: var(--color-primary); box-shadow: var(--shadow-btn);" id="nav-register">
+          Empieza Gratis
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <div class="flex items-center gap-2 lg:hidden">
+        <button id="theme-toggle-mobile" class="p-2 rounded-xl" style="color: var(--color-text-muted);" aria-label="Cambiar tema">
+          <svg class="w-5 h-5" id="moon-icon-mobile" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/></svg>
+        </button>
+        <button class="p-2 rounded-xl" style="color: var(--color-text-secondary);" id="mobile-menu-btn" aria-label="Abrir menú">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="lg:hidden hidden shadow-lg" id="mobile-menu" style="background-color: var(--color-bg); border-top: 1px solid var(--color-border);">
+    <div class="px-4 py-4 space-y-2">
+      <a href="#caracteristicas" class="block px-4 py-2.5 text-sm font-medium rounded-xl" style="color: var(--color-text-secondary);">Características</a>
+      <a href="#planes" class="block px-4 py-2.5 text-sm font-medium rounded-xl" style="color: var(--color-text-secondary);">Planes</a>
+      <a href="#faq" class="block px-4 py-2.5 text-sm font-medium rounded-xl" style="color: var(--color-text-secondary);">Preguntas Frecuentes</a>
+      <a href="http://localhost:3000/login" class="block px-4 py-2.5 text-sm font-semibold rounded-xl" style="color: var(--color-primary);">Iniciar Sesión</a>
+      <a href="http://localhost:3000/register" class="block text-center text-white px-6 py-3 rounded-xl text-sm font-semibold" style="background: var(--color-primary);">Empieza Gratis</a>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => menu?.classList.toggle('hidden'));
+
+  // Dark mode toggle
+  function toggleDark() {
+    const isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('simu-theme', isDark ? 'dark' : 'light');
+    updateIcons();
+  }
+
+  function updateIcons() {
+    const isDark = document.documentElement.classList.contains('dark');
+    const moonIcon = document.getElementById('moon-icon');
+    const sunIcon = document.getElementById('sun-icon');
+    if (moonIcon) moonIcon.style.display = isDark ? 'none' : 'block';
+    if (sunIcon) sunIcon.style.display = isDark ? 'block' : 'none';
+  }
+
+  document.getElementById('theme-toggle')?.addEventListener('click', toggleDark);
+  document.getElementById('theme-toggle-mobile')?.addEventListener('click', toggleDark);
+  updateIcons();
+</script>

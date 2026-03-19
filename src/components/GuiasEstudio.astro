@@ -1,0 +1,36 @@
+---
+const recursos = [
+  { emoji: '📝', title: 'Resúmenes por Tema', desc: 'Resúmenes concisos elaborados por docentes para cada materia.', tag: 'PDF' },
+  { emoji: '🃏', title: 'Flashcards Inteligentes', desc: 'Sistema de repetición espaciada para memorizar datos clave.', tag: 'Interactivo' },
+  { emoji: '📐', title: 'Formularios y Tablas', desc: 'Fórmulas de física, química y matemáticas organizadas.', tag: 'PDF' },
+  { emoji: '📊', title: 'Solucionarios Completos', desc: 'Resolución paso a paso de exámenes de años anteriores.', tag: 'Video' },
+];
+---
+<section class="py-20 lg:py-28" id="guias" style="background-color: var(--color-bg);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-semibold mb-4" style="background: var(--color-success-surface); color: var(--color-success);">
+        📚 Material de Estudio
+      </span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4" style="color: var(--color-text-primary);">
+        Recursos que <span style="color: var(--color-primary);">aceleran</span> tu estudio
+      </h2>
+      <p class="text-lg max-w-2xl mx-auto" style="color: var(--color-text-secondary);">
+        Complementa tus simulacros con material curado por docentes de alto nivel.
+      </p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {recursos.map((r, i) => (
+        <div class="card-interactive rounded-2xl p-6 border group" 
+          style={`background: var(--color-bg-card); border-color: var(--color-border); animation: fade-in-up 0.6s ease-out ${i * 0.1}s both;`}>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-3xl">{r.emoji}</span>
+            <span class="px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider" style="background: var(--color-primary-surface); color: var(--color-primary);">{r.tag}</span>
+          </div>
+          <h3 class="text-base font-bold mb-2" style="color: var(--color-text-primary);">{r.title}</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--color-text-secondary);">{r.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

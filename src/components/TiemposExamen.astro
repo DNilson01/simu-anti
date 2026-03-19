@@ -1,0 +1,42 @@
+---
+---
+<section class="py-20 lg:py-28" id="tiempos" style="background-color: var(--color-section-alt);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <!-- Text -->
+      <div>
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-semibold mb-4" style="background: var(--color-accent-surface); color: var(--color-accent-hover);">
+          ⏱️ Gestión del Tiempo
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mb-4 leading-tight" style="color: var(--color-text-primary);">
+          Cronómetro de <span style="color: var(--color-primary);">precisión</span>
+        </h2>
+        <p class="text-lg leading-relaxed mb-8" style="color: var(--color-text-secondary);">
+          Practica con el mismo límite de tiempo del examen real. Aprende a gestionar tus minutos y maximiza tu rendimiento bajo presión.
+        </p>
+        <div class="space-y-4">
+          {['Temporizador automático con alertas visuales', 'Estadísticas de tiempo por pregunta', 'Modo de práctica sin presión temporal', 'Análisis post-examen de distribución de tiempo'].map(item => (
+            <div class="flex items-center gap-3 rounded-xl p-3 border" style="background: var(--color-bg-card); border-color: var(--color-border);">
+              <svg class="w-5 h-5 shrink-0" style="color: var(--color-primary);" fill="currentColor" viewBox="0 0 24 24"><path d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+              <span class="text-sm font-medium" style="color: var(--color-text-secondary);">{item}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <!-- Clock visual -->
+      <div class="flex items-center justify-center">
+        <div class="relative w-64 h-64">
+          <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="90" fill="none" stroke-width="3" style="stroke: var(--color-border);"/>
+            <circle cx="100" cy="100" r="90" fill="none" stroke-width="5" stroke-dasharray="180 565" stroke-linecap="round" class="-rotate-90 origin-center" style="stroke: var(--color-primary);" transform-origin="100 100"/>
+            <circle cx="100" cy="100" r="80" fill="none" stroke-width="3" stroke-dasharray="120 503" stroke-linecap="round" class="rotate-45 origin-center" style="stroke: var(--color-accent);" transform-origin="100 100"/>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span class="text-5xl font-extrabold tabular-nums" style="color: var(--color-primary);">02:45</span>
+            <span class="text-sm mt-1" style="color: var(--color-text-muted);">hrs restantes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,95 @@
+---
+const planes = [
+  {
+    name: 'Gratuito', price: 'S/ 0', period: '/siempre', popular: false, cta: 'Crear Cuenta Gratis', ctaStyle: 'outline',
+    features: [
+      { text: '20 preguntas por día', included: true },
+      { text: '1 simulacro semanal', included: true },
+      { text: 'Estadísticas básicas', included: true },
+      { text: 'Resoluciones detalladas', included: false },
+      { text: 'Material de estudio', included: false },
+      { text: 'Simulacros ilimitados', included: false },
+    ]
+  },
+  {
+    name: 'Estudiante', price: 'S/ 24.90', period: '/mes', popular: true, cta: 'Elegir Plan', ctaStyle: 'primary',
+    features: [
+      { text: 'Preguntas ilimitadas', included: true },
+      { text: 'Simulacros ilimitados', included: true },
+      { text: 'Estadísticas avanzadas', included: true },
+      { text: 'Resoluciones detalladas', included: true },
+      { text: 'Material de estudio', included: true },
+      { text: 'Soporte prioritario', included: false },
+    ]
+  },
+  {
+    name: 'Premium', price: 'S/ 39.90', period: '/mes', popular: false, cta: 'Elegir Plan', ctaStyle: 'accent',
+    features: [
+      { text: 'Todo del plan Estudiante', included: true },
+      { text: 'Tutoría personalizada', included: true },
+      { text: 'Simulacros exclusivos', included: true },
+      { text: 'Grupo de estudio privado', included: true },
+      { text: 'Acceso anticipado a contenido', included: true },
+      { text: 'Soporte 24/7 por WhatsApp', included: true },
+    ]
+  }
+];
+---
+<section class="py-20 lg:py-28" id="planes" style="background-color: var(--color-section-alt);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-semibold mb-4" style="background: var(--color-accent-surface); color: var(--color-accent-hover);">
+        💰 Planes
+      </span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4" style="color: var(--color-text-primary);">
+        Elige tu <span style="color: var(--color-primary);">plan ideal</span>
+      </h2>
+      <p class="text-lg max-w-2xl mx-auto" style="color: var(--color-text-secondary);">
+        Invierte en tu futuro. Cada plan está diseñado para diferentes necesidades.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+      {planes.map((plan, i) => (
+        <div class={`rounded-2xl border relative overflow-hidden ${plan.popular ? 'scale-[1.03] shadow-2xl' : ''}`}
+          style={`background: var(--color-bg-card); border-color: ${plan.popular ? 'var(--color-primary)' : 'var(--color-border)'}; animation: fade-in-up 0.6s ease-out ${i * 0.1}s both;`}>
+          {plan.popular && (
+            <div class="text-center py-2 text-xs font-bold text-white tracking-wider uppercase" style="background: var(--color-primary);">
+              Más Popular
+            </div>
+          )}
+          <div class="p-7">
+            <h3 class="text-lg font-bold mb-1" style="color: var(--color-text-primary);">{plan.name}</h3>
+            <div class="flex items-baseline gap-1 mb-6">
+              <span class="text-4xl font-extrabold" style="color: var(--color-primary);">{plan.price}</span>
+              <span class="text-sm" style="color: var(--color-text-muted);">{plan.period}</span>
+            </div>
+            <ul class="space-y-3 mb-8">
+              {plan.features.map(f => (
+                <li class={`flex items-center gap-3 text-sm ${f.included ? '' : 'line-through opacity-40'}`} style="color: var(--color-text-secondary);">
+                  {f.included ? (
+                    <svg class="w-4.5 h-4.5 shrink-0" style="color: var(--color-success);" fill="currentColor" viewBox="0 0 24 24"><path d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                  ) : (
+                    <svg class="w-4.5 h-4.5 shrink-0" style="color: var(--color-text-muted);" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                  )}
+                  {f.text}
+                </li>
+              ))}
+            </ul>
+            <a href="http://localhost:3000/register"
+              class={`btn-magnetic block text-center py-3.5 rounded-xl font-semibold text-sm transition-all ${
+                plan.ctaStyle === 'primary' ? 'text-white' : plan.ctaStyle === 'accent' ? 'text-white' : ''
+              }`}
+              style={
+                plan.ctaStyle === 'primary' ? `background: var(--color-primary); box-shadow: var(--shadow-btn); color: white;` :
+                plan.ctaStyle === 'accent' ? `background: var(--color-accent); color: #0F172A;` :
+                `background: var(--color-bg-alt); color: var(--color-text-primary); border: 2px solid var(--color-border-strong);`
+              }>
+              {plan.cta}
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

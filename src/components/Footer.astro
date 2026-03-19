@@ -1,0 +1,76 @@
+---
+const links = {
+  plataforma: [
+    { label: 'Simulacros', href: '#' },
+    { label: 'Banco de Preguntas', href: '#banco-preguntas' },
+    { label: 'Planes', href: '#planes' },
+    { label: 'Material de Estudio', href: '#guias' },
+  ],
+  recursos: [
+    { label: 'Blog', href: '#' },
+    { label: 'Guías de Estudio', href: '#guias' },
+    { label: 'Comunidad', href: '#' },
+    { label: 'Preguntas Frecuentes', href: '#faq' },
+  ],
+  legal: [
+    { label: 'Términos de Servicio', href: '#' },
+    { label: 'Política de Privacidad', href: '#' },
+    { label: 'Contacto', href: '#' },
+  ]
+};
+---
+<footer style="background: var(--color-footer-bg); color: var(--color-footer-text);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="grid md:grid-cols-4 gap-10">
+      <!-- Brand -->
+      <div class="md:col-span-1">
+        <div class="flex items-center gap-2.5 mb-4">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, #3B82F6, #FBBF24);">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347"/></svg>
+          </div>
+          <span class="text-white font-bold text-lg">SIMU UNSAAC</span>
+        </div>
+        <p class="text-sm text-slate-400 leading-relaxed mb-6">La plataforma líder de simulación de exámenes de admisión UNSAAC en Cusco, Perú.</p>
+        <div class="flex gap-3">
+          {['Facebook', 'Instagram', 'TikTok'].map(social => (
+            <a href="#" class="w-9 h-9 rounded-xl flex items-center justify-center text-slate-400 hover:text-white transition-colors" style="background: rgba(255,255,255,0.06);">
+              <span class="text-xs font-bold">{social.charAt(0)}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div>
+        <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Plataforma</h4>
+        <ul class="space-y-2.5">
+          {links.plataforma.map(l => (
+            <li><a href={l.href} class="text-sm text-slate-400 hover:text-white transition-colors">{l.label}</a></li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Recursos</h4>
+        <ul class="space-y-2.5">
+          {links.recursos.map(l => (
+            <li><a href={l.href} class="text-sm text-slate-400 hover:text-white transition-colors">{l.label}</a></li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Legal</h4>
+        <ul class="space-y-2.5">
+          {links.legal.map(l => (
+            <li><a href={l.href} class="text-sm text-slate-400 hover:text-white transition-colors">{l.label}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="border-t py-6" style="border-color: rgba(255,255,255,0.06);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-xs text-slate-500">© 2026 SIMU UNSAAC. Todos los derechos reservados.</p>
+      <p class="text-xs text-slate-500">Hecho con 💙 en Cusco, Perú</p>
+    </div>
+  </div>
+</footer>

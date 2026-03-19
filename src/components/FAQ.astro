@@ -1,0 +1,59 @@
+---
+const faqs = [
+  { q: '¿Los simulacros se parecen al examen real?', a: 'Sí, nuestros simulacros están diseñados con la misma estructura, distribución de preguntas, nivel de dificultad y tiempo que el examen de admisión UNSAAC.' },
+  { q: '¿Puedo usarlo desde mi celular?', a: 'Por supuesto. La plataforma es 100% responsiva y funciona en cualquier dispositivo: celular, tablet o computadora.' },
+  { q: '¿Cada cuánto se actualizan las preguntas?', a: 'Actualizamos nuestro banco de preguntas mensualmente, incluyendo preguntas de los últimos exámenes de admisión.' },
+  { q: '¿El plan gratuito tiene restricciones?', a: 'El plan gratuito incluye 20 preguntas diarias y 1 simulacro semanal. Es ideal para empezar. Los planes de pago ofrecen acceso ilimitado.' },
+  { q: '¿Cómo funcionan las resoluciones detalladas?', a: 'Cada pregunta incluye una explicación paso a paso de la respuesta correcta, con fundamentos teóricos y bibliografía.' },
+  { q: '¿Puedo cancelar mi suscripción?', a: 'Puedes cancelar en cualquier momento desde tu perfil. No hay contratos ni penalidades.' },
+];
+---
+<section class="py-20 lg:py-28" id="faq" style="background-color: var(--color-bg);">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-semibold mb-4" style="background: var(--color-primary-surface); color: var(--color-primary);">
+        ❓ FAQ
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold mb-4" style="color: var(--color-text-primary);">
+        Preguntas <span style="color: var(--color-primary);">frecuentes</span>
+      </h2>
+    </div>
+
+    <div class="space-y-3" id="faq-container">
+      {faqs.map((faq, i) => (
+        <div class="rounded-2xl border overflow-hidden faq-item" style="background: var(--color-bg-card); border-color: var(--color-border);">
+          <button class="w-full flex items-center justify-between p-5 text-left faq-trigger" data-index={i}>
+            <span class="text-sm font-semibold pr-4" style="color: var(--color-text-primary);">{faq.q}</span>
+            <svg class="w-5 h-5 shrink-0 faq-chevron transition-transform duration-300" style="color: var(--color-text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div class="faq-content overflow-hidden" style="max-height: 0; transition: max-height 0.3s ease;">
+            <p class="px-5 pb-5 text-sm leading-relaxed" style="color: var(--color-text-secondary);">{faq.a}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const container = document.getElementById('faq-container');
+  container?.addEventListener('click', (e) => {
+    const trigger = (e.target as HTMLElement).closest('.faq-trigger');
+    if (!trigger) return;
+    const item = trigger.closest('.faq-item');
+    const content = item?.querySelector('.faq-content') as HTMLElement;
+    const chevron = item?.querySelector('.faq-chevron') as HTMLElement;
+    const isOpen = content?.style.maxHeight !== '0px' && content?.style.maxHeight !== '';
+
+    // Close all
+    document.querySelectorAll('.faq-content').forEach((el) => { (el as HTMLElement).style.maxHeight = '0px'; });
+    document.querySelectorAll('.faq-chevron').forEach((el) => { (el as HTMLElement).style.transform = 'rotate(0deg)'; });
+
+    if (!isOpen && content) {
+      content.style.maxHeight = content.scrollHeight + 'px';
+      if (chevron) chevron.style.transform = 'rotate(180deg)';
+    }
+  });
+</script>
